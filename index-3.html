@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050810" />
+  <title>Bharat AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ══════════════════════════  SIDEBAR  ══════════════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <div class="logo-hex">
+        <svg viewBox="0 0 40 40" fill="none"><polygon points="20,2 37,11 37,29 20,38 3,29 3,11" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="20,9 30,15 30,25 20,31 10,25 10,15" fill="currentColor" opacity="0.3"/></svg>
+      </div>
+      <div class="logo-text-group">
+        <span class="logo-name">BHARAT <em>AI</em></span>
+        <span class="logo-version">v3.0</span>
+      </div>
+    </div>
+    <button class="icon-btn" id="closeSidebar" aria-label="Close">✕</button>
+  </div>
+
+  <button class="new-chat-btn" id="newChatBtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    New Conversation
+  </button>
+
+  <div class="history-section">
+    <p class="history-label">Recent</p>
+    <ul class="chat-history-list" id="chatHistoryList"></ul>
+  </div>
+
+  <div class="sidebar-footer">
+    <button class="icon-btn sidebar-footer-btn" id="openSettings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+      Settings
+    </button>
+    <button class="icon-btn sidebar-footer-btn danger-btn" id="clearAllBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+      Clear All
+    </button>
+  </div>
+</aside>
+
+<!-- Backdrop overlay for sidebar on mobile -->
+<div class="overlay" id="overlay"></div>
+
+<!-- ══════════════════════════  MAIN APP  ══════════════════════════ -->
+<main class="app-main">
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <button class="icon-btn topbar-menu" id="openSidebar" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="topbar-center">
+      <span class="topbar-title" id="activeChatTitle">New Chat</span>
+    </div>
+    <div class="topbar-right">
+      <!-- Auto-model badge — shown when auto mode is on -->
+      <div class="auto-badge" id="autoBadge" title="AI selects the best model automatically">
+        <span class="auto-badge-dot"></span>
+        <span class="auto-badge-label" id="autoBadgeLabel">Auto</span>
+      </div>
+      <button class="icon-btn topbar-settings-btn" id="openSettingsTopbar" aria-label="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Model selection info bar (shown when auto picks a model) -->
+  <div class="model-info-bar" id="modelInfoBar" style="display:none;">
+    <span class="model-info-icon" id="modelInfoIcon">✨</span>
+    <span class="model-info-text" id="modelInfoText">Using Llama 3.3 70B — General purpose</span>
+    <button class="model-info-close" id="modelInfoClose">✕</button>
+  </div>
+
+  <!-- Chat Window -->
+  <section class="chat-window" id="chatWindow">
+
+    <!-- ── Welcome / Splash Screen ── -->
+    <div class="welcome-screen" id="welcomeScreen">
+      <div class="welcome-bg-rings">
+        <div class="ring ring1"></div>
+        <div class="ring ring2"></div>
+        <div class="ring ring3"></div>
+      </div>
+      <div class="welcome-content">
+        <div class="welcome-logo-wrap">
+          <div class="welcome-hex">
+            <svg viewBox="0 0 80 80" fill="none">
+              <polygon points="40,4 72,22 72,58 40,76 8,58 8,22" fill="none" stroke="url(#hexgrad)" stroke-width="2"/>
+              <polygon points="40,16 62,29 62,51 40,64 18,51 18,29" fill="url(#hexfill)" opacity="0.2"/>
+              <defs>
+                <linearGradient id="hexgrad" x1="0" y1="0" x2="80" y2="80">
+                  <stop offset="0%" stop-color="#ff6b2b"/>
+                  <stop offset="100%" stop-color="#00e5ff"/>
+                </linearGradient>
+                <linearGradient id="hexfill" x1="0" y1="0" x2="80" y2="80">
+                  <stop offset="0%" stop-color="#ff6b2b"/>
+                  <stop offset="100%" stop-color="#00e5ff"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+        <h1 class="welcome-title">
+          <span class="wt-bharat">Bharat</span>
+          <span class="wt-ai">AI</span>
+        </h1>
+        <p class="welcome-tagline">Open intelligence for every question</p>
+        <div class="welcome-features">
+          <span class="wf-pill">👁 Vision</span>
+          <span class="wf-pill">📎 Files</span>
+          <span class="wf-pill">🧠 Auto-Model</span>
+          <span class="wf-pill">💬 History</span>
+        </div>
+        <div class="suggestion-chips" id="suggestionChips">
+          <button class="chip">🔭 Explain black holes simply</button>
+          <button class="chip">💻 Write a Python web scraper</button>
+          <button class="chip">🧮 Solve a calculus problem</button>
+          <button class="chip">✍️ Draft a startup pitch</button>
+          <button class="chip">🌐 Translate to Hindi</button>
+          <button class="chip">📊 Analyse this data</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Messages live here -->
+    <div class="messages-container" id="messagesContainer" style="display:none;"></div>
+  </section>
+
+  <!-- Attachment Preview Bar (shown when files/images are staged) -->
+  <div class="attachment-bar" id="attachmentBar" style="display:none;">
+    <div class="attachment-list" id="attachmentList"></div>
+    <button class="attachment-clear" id="clearAttachments" aria-label="Clear all attachments">✕</button>
+  </div>
+
+  <!-- Input Area -->
+  <div class="input-area">
+    <div class="input-wrapper">
+
+      <!-- Upload buttons -->
+      <div class="input-left-btns">
+        <button class="attach-btn" id="uploadImageBtn" title="Upload image (JPG, PNG, GIF, WebP)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </button>
+        <button class="attach-btn" id="uploadFileBtn" title="Upload text file (TXT, CSV, JSON, code…)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </button>
+      </div>
+
+      <!-- Hidden file inputs -->
+      <input type="file" id="imageFileInput" accept="image/jpeg,image/png,image/gif,image/webp" style="display:none;" />
+      <input type="file" id="textFileInput"  accept=".txt,.md,.csv,.json,.xml,.js,.ts,.py,.html,.css,.sh,.java,.cpp,.c,.rs,.go,.rb,.php" style="display:none;" multiple />
+
+      <textarea
+        id="userInput"
+        class="chat-input"
+        placeholder="Ask anything…"
+        rows="1"
+        autocomplete="off"
+        autocorrect="on"
+        spellcheck="true"
+      ></textarea>
+
+      <button class="send-btn" id="sendBtn" aria-label="Send">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+
+    </div>
+    <p class="input-hint">AI may make mistakes · <span id="charCount">0</span> chars</p>
+  </div>
+
+</main>
+
+<!-- ══════════════════════════  SETTINGS MODAL  ══════════════════════════ -->
+<div class="modal-backdrop" id="settingsModal">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-label="Settings">
+    <div class="modal-header">
+      <h2>Settings</h2>
+      <button class="icon-btn" id="closeSettings">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <div class="settings-section-label">Provider & Authentication</div>
+
+      <label class="field-label">API Provider</label>
+      <select class="field-select" id="providerSelect">
+        <option value="groq">Groq (Fastest, Free)</option>
+        <option value="openrouter">OpenRouter (More models)</option>
+      </select>
+
+      <label class="field-label">API Key</label>
+      <div class="key-field">
+        <input type="password" class="field-input" id="apiKeyInput" placeholder="Paste your API key…" autocomplete="off" />
+        <button class="icon-btn" id="toggleKeyVisibility" title="Show/hide key">👁</button>
+      </div>
+      <p class="field-hint-text">Stored in your browser only, never sent to us.</p>
+
+      <div class="settings-section-label">Model Selection</div>
+
+      <div class="auto-toggle-row">
+        <div class="auto-toggle-info">
+          <span class="auto-toggle-title">🤖 Auto-Select Model</span>
+          <span class="auto-toggle-desc">AI picks the best model per question</span>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="autoModelToggle" checked />
+          <span class="toggle-track"></span>
+        </label>
+      </div>
+
+      <div id="manualModelSection">
+        <label class="field-label">Model</label>
+        <select class="field-select" id="modelSelect"></select>
+      </div>
+
+      <div class="settings-section-label">Generation</div>
+
+      <label class="field-label">
+        Temperature
+        <span class="field-inline-value" id="tempValue">0.7</span>
+      </label>
+      <input type="range" class="field-range" id="temperatureSlider" min="0" max="2" step="0.1" value="0.7" />
+      <div class="temp-labels"><span>Precise</span><span>Balanced</span><span>Creative</span></div>
+
+      <div class="settings-section-label">Personality</div>
+
+      <label class="field-label">System Prompt</label>
+      <textarea class="field-textarea" id="systemPromptInput" rows="3" placeholder="You are a helpful assistant…"></textarea>
+
+      <div class="preset-chips" id="presetChips"></div>
+
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" id="resetSettings">Reset</button>
+      <button class="btn-primary"   id="saveSettings">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════  IMAGE LIGHTBOX  ══════════════════════════ -->
+<div class="lightbox" id="lightbox" style="display:none;">
+  <div class="lightbox-bg" id="lightboxBg"></div>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="Preview" />
+</div>
+
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
